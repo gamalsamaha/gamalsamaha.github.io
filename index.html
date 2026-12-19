@@ -142,6 +142,7 @@ footer{
   color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 
+.shots.more:not(.at-end){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
 @media (min-width:601px){
   .shot{height:226px}
 }
@@ -302,6 +303,17 @@ footer{
 
     var theme = new URLSearchParams(location.search).get('theme');
     if (theme === 'dark') { document.documentElement.dataset.theme = 'dark'; }
+
+    document.querySelectorAll('.shots').forEach(function (r) {
+      function upd() {
+        var more = r.scrollWidth - r.clientWidth > 2;
+        r.classList.toggle('more', more);
+        r.classList.toggle('at-end', more && r.scrollLeft + r.clientWidth >= r.scrollWidth - 2);
+      }
+      upd();
+      r.addEventListener('scroll', upd, { passive: true });
+      window.addEventListener('resize', upd);
+    });
 
     document.querySelectorAll('a[data-download]').forEach(function (a) {
       a.addEventListener('click', function (e) { if (a.getAttribute('href') === '#') e.preventDefault(); });
