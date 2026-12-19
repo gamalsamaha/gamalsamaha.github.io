@@ -186,6 +186,10 @@ header .byline{margin:7px 0 0;font-size:14.5px;letter-spacing:.01em}
 .dl.is-current:hover{filter:none}
 .dl.is-current .ico-down{display:none}
 .dl.is-current .ico-check{display:block}
+.dl .ico-open{display:none}
+.dl.is-open .ico-down,.dl.is-open .ico-check{display:none}
+.dl.is-open .ico-open{display:block}
+.ver-note{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--muted);text-align:center}
 
 footer{
   margin-top:48px;padding-top:22px;border-top:1px solid var(--line);
@@ -257,7 +261,7 @@ body.lb-lock{overflow:hidden}
 }
 
 </style>
-<meta name="build" content="76e5ebe4 2026-12-19 19:46Z">
+<meta name="build" content="481bce31 2026-12-19 19:51Z">
 </head>
 <body>
 <div class="wrap">
@@ -316,9 +320,9 @@ body.lb-lock{overflow:hidden}
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           Android
         </div>
-        <a class="dl" href="https://github.com/gamalsamaha/gamalsamaha.github.io/releases/download/mark-v146/Mark-v146.apk" data-download="mark" data-version="146" data-app="Mark"><span class="dl-label">Download</span>
+        <a class="dl" href="https://github.com/gamalsamaha/gamalsamaha.github.io/releases/download/mark-v146/Mark-v146.apk" data-download="mark" data-version="146" data-package="com.gamal.duochat" data-app="Mark"><span class="dl-label">Download</span>
           <svg class="ico-down" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <svg class="ico-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <svg class="ico-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ico-open" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></a>
       </article>
 
       <article class="card card--click" id="click">
@@ -340,9 +344,9 @@ body.lb-lock{overflow:hidden}
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           Android
         </div>
-        <a class="dl" href="https://github.com/gamalsamaha/gamalsamaha.github.io/releases/download/click-0.24/Click-0.24.apk" data-download="click" data-version="0.24" data-app="Click"><span class="dl-label">Download</span>
+        <a class="dl" href="https://github.com/gamalsamaha/gamalsamaha.github.io/releases/download/click-0.24/Click-0.24.apk" data-download="click" data-version="0.24" data-package="com.gamal.click" data-app="Click"><span class="dl-label">Download</span>
           <svg class="ico-down" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <svg class="ico-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <svg class="ico-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ico-open" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></a>
       </article>
 
       <article class="card card--tv" id="tv">
@@ -359,10 +363,10 @@ body.lb-lock{overflow:hidden}
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           Android
         </div>
-        <a class="dl" href="https://github.com/gamalsamaha/gamalsamaha.github.io/releases/download/tv-remote-0.1/TVRemote-0.1.apk" data-download="tv" data-version="0.1" data-app="TV Remote"><span class="dl-label">Download</span>
+        <a class="dl" href="https://github.com/gamalsamaha/gamalsamaha.github.io/releases/download/tv-remote-0.1/TVRemote-0.1.apk" data-download="tv" data-version="0.1" data-package="com.gamal.tvremote" data-app="TV Remote"><span class="dl-label">Download</span>
           <svg class="ico-down" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <svg class="ico-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        <svg class="ico-open" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></a>
       </article>
 
     </div>
@@ -399,7 +403,7 @@ body.lb-lock{overflow:hidden}
 
   <footer>
     <span>&copy; 2026 One</span>
-    <span class="build">build 76e5ebe4</span>
+    <span class="build">build 481bce31</span>
   </footer>
 
 </div>
@@ -643,6 +647,10 @@ body.lb-lock{overflow:hidden}
   (function () {
     var KEY = 'one:dl:';
     var links = document.querySelectorAll('a[data-download]');
+    var params = new URLSearchParams(location.search);
+    var V = (params.get('v') || '').trim();
+    var APP = (params.get('app') || (location.hash || '').replace('#', '')).trim().toLowerCase();
+    var isAndroid = /Android/i.test(navigator.userAgent);
     function cmp(a, b) {
       var x = String(a).split('.'), y = String(b).split('.'), n = Math.max(x.length, y.length);
       for (var i = 0; i < n; i++) {
@@ -655,26 +663,70 @@ body.lb-lock{overflow:hidden}
     }
     function get(app) { try { return localStorage.getItem(KEY + app); } catch (e) { return null; } }
     function set(app, v) { try { localStorage.setItem(KEY + app, v); } catch (e) {} }
+    function intentFor(pkg, fallback) {
+      return 'intent://#Intent;package=' + pkg +
+        ';action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER' +
+        ';S.browser_fallback_url=' + encodeURIComponent(fallback) + ';end';
+    }
+    function note(a, text) {
+      var card = a.parentNode;
+      var n = card.querySelector('.ver-note');
+      if (!text) { if (n) n.remove(); return; }
+      if (!n) {
+        n = document.createElement('p');
+        n.className = 'ver-note';
+        card.insertBefore(n, a.nextSibling);
+      }
+      n.textContent = text;
+    }
     function paint(a) {
       var app = a.dataset.download, cur = a.dataset.version, have = get(app);
       var label = a.querySelector('.dl-label');
       if (!label || !cur) return;
       var name = a.dataset.app || app;
-      a.classList.remove('is-update', 'is-current');
+      if (!a.dataset.href) a.dataset.href = a.getAttribute('href');
+      var dl = a.dataset.href;
+      a.classList.remove('is-update', 'is-current', 'is-open');
+      a.setAttribute('href', dl);
+      if (V && APP && APP === app) {
+        if (cmp(V, cur) < 0) {
+          label.textContent = 'Update';
+          a.classList.add('is-update');
+          a.setAttribute('title', 'You have ' + V + '. Version ' + cur + ' is on the site.');
+          a.setAttribute('aria-label', 'Update ' + name + ' from ' + V + ' to ' + cur);
+          note(a, 'You have ' + V + '. Update to ' + cur + '.');
+        } else {
+          if (isAndroid && a.dataset.package) {
+            label.textContent = 'Open';
+            a.classList.add('is-open');
+            a.setAttribute('href', intentFor(a.dataset.package, dl));
+            a.setAttribute('title', 'Open ' + name + '. If it is not installed, the download page opens.');
+            a.setAttribute('aria-label', 'Open ' + name);
+          } else {
+            label.textContent = 'Download';
+            a.setAttribute('aria-label', 'Download ' + name + ' version ' + cur);
+          }
+          note(a, cmp(V, cur) === 0 ? 'You have ' + V + '. This is the latest version.' : 'You have ' + V + '. The site has ' + cur + '.');
+        }
+        return;
+      }
       if (have && cmp(have, cur) < 0) {
         label.textContent = 'Update';
         a.classList.add('is-update');
         a.setAttribute('title', 'You downloaded version ' + have + '. This is version ' + cur + '.');
         a.setAttribute('aria-label', 'Update ' + name + ' from version ' + have + ' to ' + cur);
+        note(a, '');
       } else if (have) {
         label.textContent = 'Up to date';
         a.classList.add('is-current');
         a.setAttribute('title', 'You have version ' + have + ', the latest one. Click to download it again.');
         a.setAttribute('aria-label', 'You have the latest version of ' + name + ' (' + cur + '). Download it again');
+        note(a, '');
       } else {
         label.textContent = 'Download';
         a.removeAttribute('title');
         a.setAttribute('aria-label', 'Download ' + name + ' version ' + cur);
+        note(a, '');
       }
     }
     links.forEach(function (a) {
