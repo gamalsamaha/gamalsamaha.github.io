@@ -261,7 +261,7 @@ body.lb-lock{overflow:hidden}
 }
 
 </style>
-<meta name="build" content="8d20227a 2026-12-19 20:00Z">
+<meta name="build" content="02642f94 2026-12-19 20:07Z">
 </head>
 <body>
 <div class="wrap">
@@ -403,7 +403,7 @@ body.lb-lock{overflow:hidden}
 
   <footer>
     <span>&copy; 2026 One</span>
-    <span class="build">build 8d20227a</span>
+    <span class="build">build 02642f94</span>
   </footer>
 
 </div>
@@ -651,6 +651,15 @@ body.lb-lock{overflow:hidden}
     var V = (params.get('v') || '').trim();
     var APP = (params.get('app') || (location.hash || '').replace('#', '')).trim().toLowerCase();
     var isAndroid = /Android/i.test(navigator.userAgent);
+    if (params.get('from') === 'app' && V && APP) {
+      var backTo = location.origin + '/?app=' + APP + '#' + APP;
+      var btn = document.querySelector('a[data-download="' + APP + '"]');
+      set(APP, V);
+      if (btn && btn.dataset.package) {
+        var goBack = intentFor(btn.dataset.package, backTo);
+        setTimeout(function () { location.replace(goBack); }, 150);
+      }
+    }
     function cmp(a, b) {
       var x = String(a).split('.'), y = String(b).split('.'), n = Math.max(x.length, y.length);
       for (var i = 0; i < n; i++) {
