@@ -1,5 +1,5 @@
-// Raville service worker: always show the newest page, work offline from the last copy.
-var CACHE = 'raville-page-v1';
+// One service worker: always show the newest page, work offline from the last copy.
+var CACHE = 'one-page-v2';
 var KEY = '/index.html';
 
 self.addEventListener('install', function () { self.skipWaiting(); });
@@ -18,6 +18,7 @@ self.addEventListener('fetch', function (event) {
   if (req.mode !== 'navigate') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return;
   event.respondWith((async function () {
     try {
       var fresh = await fetch(req.url, { cache: 'no-store', credentials: 'same-origin', redirect: 'follow' });
