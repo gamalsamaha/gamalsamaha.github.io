@@ -94,6 +94,8 @@ header .byline{margin:7px 0 0;font-size:14.5px;letter-spacing:.01em}
 .share:active{transform:translateY(1px)}
 .share svg{width:16px;height:16px}
 .share:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.header-actions{display:flex;gap:10px;flex:0 0 auto;align-items:flex-start}
+.share[hidden]{display:none}
 @media (max-width:430px){.share{padding:10px;border-radius:11px}.share .share-text{display:none}}
 .toast{
   position:fixed;left:50%;bottom:28px;transform:translate(-50%,10px);opacity:0;pointer-events:none;
@@ -246,7 +248,7 @@ body.lb-lock{overflow:hidden}
 }
 
 </style>
-<meta name="build" content="827a5967 2026-12-19 18:10Z">
+<meta name="build" content="96b5d04c 2026-12-19 18:27Z">
 </head>
 <body>
 <div class="wrap">
@@ -258,10 +260,16 @@ body.lb-lock{overflow:hidden}
         <p class="byline">by Gamal Samaha</p>
         <p>Free apps</p>
       </div>
-      <button class="share" id="share" type="button" aria-label="Share this site">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="share-text">Share</span>
-      </button>
+      <div class="header-actions">
+        <button class="share" id="install" type="button" aria-label="Add One to your home screen" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v10.5m0 0 4.2-4.2M12 14 7.8 9.8M4.8 18.6h14.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="share-text">Install</span>
+        </button>
+        <button class="share" id="share" type="button" aria-label="Share this site">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="share-text">Share</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -362,7 +370,7 @@ body.lb-lock{overflow:hidden}
 
   <footer>
     <span>&copy; 2026 One</span>
-    <span class="build">build 827a5967</span>
+    <span class="build">build 96b5d04c</span>
   </footer>
 
 </div>
@@ -564,6 +572,41 @@ body.lb-lock{overflow:hidden}
       fig.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
       });
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var btn = document.getElementById('install');
+    var toast = document.getElementById('toast');
+    if (!btn) return;
+    var deferred = null, t;
+    function standalone() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+    function say(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('is-visible');
+      clearTimeout(t);
+      t = setTimeout(function () { toast.classList.remove('is-visible'); }, 3200);
+    }
+    function sync() { btn.hidden = standalone(); }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferred = e;
+      sync();
+    });
+    window.addEventListener('appinstalled', function () { btn.hidden = true; });
+    sync();
+    btn.addEventListener('click', function () {
+      if (deferred) {
+        deferred.prompt();
+        deferred.userChoice.then(function () { deferred = null; }, function () { deferred = null; });
+        return;
+      }
+      var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      say(ios ? 'Tap Share, then Add to Home Screen' : 'Open the browser menu, then Add to Home screen');
     });
   })();
 </script>
