@@ -174,13 +174,31 @@ header .byline{margin:7px 0 0;font-size:14.5px;letter-spacing:.01em}
 .dl:hover{filter:brightness(1.07)}
 .dl:active{transform:translateY(1px)}
 .dl svg{width:18px;height:18px}
-.dl-alt{margin-top:10px;text-align:center;font-size:13.5px;color:var(--muted);text-decoration:none}
-.dl-alt:hover{color:var(--ink);text-decoration:underline}
 
 footer{
   margin-top:48px;padding-top:22px;border-top:1px solid var(--line);
   color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
+
+.shot{cursor:zoom-in}
+.shot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lightbox{
+  position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  padding:58px 14px 20px;background:rgba(15,23,42,.88);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+.lightbox.is-open{display:flex}
+.lightbox img{
+  max-width:92vw;max-height:86vh;width:auto;height:auto;border-radius:16px;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.85);background:#fff;
+}
+.lb-close{
+  position:absolute;top:14px;right:16px;width:42px;height:42px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-family:inherit;
+}
+.lb-close:hover{background:rgba(255,255,255,.28)}
+.lb-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body.lb-lock{overflow:hidden}
 
 .shots.more:not(.at-end){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
 @media (min-width:601px){
@@ -317,7 +335,6 @@ footer{
         <a class="dl" href="https://github.com/gamalsamaha/gamalsamaha.github.io/releases/download/quire-exe-1.1/Quire-win_x64.exe" data-download="quire">Download
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="dl-alt" href="https://github.com/gamalsamaha/gamalsamaha.github.io/releases/download/quire-v1.0/Quire-1.0.html">Or open it in your browser (.html)</a>
       </article>
 
     </div>
@@ -429,6 +446,52 @@ footer{
     }
     openHash();
     window.addEventListener('hashchange', openHash);
+  })();
+</script>
+<script>
+  (function () {
+    var figs = document.querySelectorAll('.shot');
+    if (!figs.length) return;
+    var box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Screenshot');
+    box.innerHTML = '<button class="lb-close" type="button" aria-label="Close">&times;</button><img alt="">';
+    document.body.appendChild(box);
+    var pic = box.querySelector('img');
+    var opener = null;
+    function open(src, alt) {
+      pic.src = src;
+      pic.alt = alt || 'Screenshot';
+      box.classList.add('is-open');
+      document.body.classList.add('lb-lock');
+      opener = document.activeElement;
+      box.querySelector('.lb-close').focus();
+    }
+    function close() {
+      box.classList.remove('is-open');
+      document.body.classList.remove('lb-lock');
+      pic.removeAttribute('src');
+      if (opener && opener.focus) opener.focus();
+    }
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target.classList.contains('lb-close')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && box.classList.contains('is-open')) close();
+    });
+    Array.prototype.forEach.call(figs, function (fig) {
+      var im = fig.querySelector('img');
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('aria-label', 'Open larger: ' + ((im && im.alt) || 'screenshot'));
+      function go() { if (im) open(im.getAttribute('src'), im.alt); }
+      fig.addEventListener('click', go);
+      fig.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
+    });
   })();
 </script>
 </body>
