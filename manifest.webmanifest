@@ -1,7 +1,7 @@
 {
-  "name": "Gamal Samaha",
-  "short_name": "Gamal",
-  "description": "My apps, always at their latest version, on a link that never changes.",
+  "name": "Raville",
+  "short_name": "Raville",
+  "description": "Free apps by Gamal Samaha, always at their latest version.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
