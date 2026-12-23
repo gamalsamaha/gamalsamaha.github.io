@@ -1,0 +1,32 @@
+Share location — Play Store listing (English / en-US)
+=====================================================
+
+Each field is ready to copy. Paste the text under each heading into the matching field in Play Console.
+
+App name — 14 characters
+------------------------
+Share location
+
+Short description — 65 characters
+---------------------------------
+Share your live location with friends and family on a simple map.
+
+Full description — 1270 characters of 4000
+------------------------------------------
+Share location is a free, ad-free app for sharing your live location with the friends and family you choose.
+
+• Live map: see where your friends are, updated automatically.
+• Friends list: name, distance and status (available, busy, emergency) at a glance.
+• Friend page: address, distance, last update, battery level, plus directions and call buttons.
+• Arrival alerts: add a place such as home or work and get notified when a friend arrives or leaves.
+• Privacy first: you choose what each friend sees (name, status, photo, phone, emergency number, address), and you can block or remove anyone at any time.
+• Add friends with a short code or a phone number, with both sides accepting.
+• Dark mode, clear Arabic type, and light data use.
+
+How it works: you add a friend with their code, and once they accept you can both see each other on the map. Nobody can see your location without your consent.
+
+Location data: this app collects location data to enable live location sharing with friends and family even when the app is closed or not in use. You can stop sharing or sign out at any time.
+
+The app contains no ads, does not sell your data, and does not share it with third parties for marketing.
+
+Privacy policy: https://gamalsamaha.github.io/mylocation/privacy.html
