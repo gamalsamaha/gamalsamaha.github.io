@@ -30,6 +30,33 @@
 <link rel="apple-touch-icon" href="https://gamalsamaha.github.io/assets/icons/apple-touch-icon.png?v=8fb3729c" sizes="180x180">
 <link rel="manifest" href="https://gamalsamaha.github.io/manifest.webmanifest?v=a91c5693">
 <meta name="theme-color" content="#f5f6fb">
+<script>
+  (function () {
+    var root = document.documentElement, KEY = 'one:theme', phone = window.matchMedia('(prefers-color-scheme: dark)');
+    function chosen() {
+      var q = new URLSearchParams(location.search).get('theme'), v = null;
+      if (q === 'dark' || q === 'light') return q;
+      try { v = localStorage.getItem(KEY); } catch (e) {}
+      return v === 'dark' || v === 'light' ? v : null;
+    }
+    function apply(t) {
+      root.dataset.theme = t;
+      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0b1020' : '#f5f6fb';
+      var b = document.getElementById('theme');
+      if (b) b.setAttribute('aria-label', t === 'dark' ? 'Switch to the light theme' : 'Switch to the dark theme');
+    }
+    apply(chosen() || (phone.matches ? 'dark' : 'light'));
+    if (phone.addEventListener) phone.addEventListener('change', function (e) { if (!chosen()) apply(e.matches ? 'dark' : 'light'); });
+    document.addEventListener('DOMContentLoaded', function () {
+      apply(root.dataset.theme);
+      document.getElementById('theme').addEventListener('click', function () {
+        var t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem(KEY, t); } catch (e) {}
+        apply(t);
+      });
+    });
+  })();
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="One">
@@ -99,6 +126,9 @@ header .byline{margin:7px 0 0;font-size:14.5px;letter-spacing:.01em}
 .share:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .header-actions{display:flex;gap:10px;flex:0 0 auto;align-items:flex-start}
 .share[hidden]{display:none}
+.theme{align-self:stretch;padding:9px 11px}
+.theme .sun,:root[data-theme="dark"] .theme .moon{display:none}
+:root[data-theme="dark"] .theme .sun{display:block}
 @media (max-width:430px){.share{padding:10px;border-radius:11px}.share .share-text{display:none}}
 .toast{
   position:fixed;left:50%;bottom:28px;transform:translate(-50%,10px);opacity:0;pointer-events:none;
@@ -106,6 +136,7 @@ header .byline{margin:7px 0 0;font-size:14.5px;letter-spacing:.01em}
   box-shadow:0 14px 30px -14px rgba(15,23,42,.7);transition:opacity .2s,transform .2s;z-index:50;
 }
 .toast.is-visible{opacity:1;transform:translate(-50%,0)}
+:root[data-theme="dark"] .toast{background:#eef1f8;color:#0f172a}
 @media (prefers-reduced-motion:reduce){.share,.toast{transition:none}}
 
 .tabs{
@@ -287,6 +318,10 @@ body.focus .panel{margin-top:18px}
         <p>Free apps</p>
       </div>
       <div class="header-actions">
+        <button class="share theme" id="theme" type="button" aria-label="Switch to the dark theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
         <button class="share" id="install" type="button" aria-label="Add One to your home screen" hidden>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v10.5m0 0 4.2-4.2M12 14 7.8 9.8M4.8 18.6h14.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="share-text">Install</span>
@@ -484,9 +519,6 @@ body.focus .panel{margin-top:18px}
 
     var initial = (location.hash || '').replace('#', '');
     show(initial === 'desktop' ? 'desktop' : 'mobile', false);
-
-    var theme = new URLSearchParams(location.search).get('theme');
-    if (theme === 'dark') { document.documentElement.dataset.theme = 'dark'; }
 
     document.querySelectorAll('.shots').forEach(function (r) {
       function upd() {
