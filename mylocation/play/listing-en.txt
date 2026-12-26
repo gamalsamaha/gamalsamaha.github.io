@@ -11,15 +11,15 @@ Short description — 65 characters
 ---------------------------------
 Share your live location with friends and family on a simple map.
 
-Full description — 1270 characters of 4000
+Full description — 1255 characters of 4000
 ------------------------------------------
 Share location is a free, ad-free app for sharing your live location with the friends and family you choose.
 
 • Live map: see where your friends are, updated automatically.
 • Friends list: name, distance and status (available, busy, emergency) at a glance.
 • Friend page: address, distance, last update, battery level, plus directions and call buttons.
-• Arrival alerts: add a place such as home or work and get notified when a friend arrives or leaves.
-• Privacy first: you choose what each friend sees (name, status, photo, phone, emergency number, address), and you can block or remove anyone at any time.
+• Arrival alerts: add a place such as home or work and get notified when a friend arrives.
+• Privacy first: you choose what friends see (name, status, photo, phone, emergency number, address), and you can block or remove anyone at any time.
 • Add friends with a short code or a phone number, with both sides accepting.
 • Dark mode, clear Arabic type, and light data use.
 

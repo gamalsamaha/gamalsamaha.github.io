@@ -33,7 +33,7 @@
 
 <header>
   <h1>سياسة الخصوصية — تطبيق Share location</h1>
-  <div class="sub">آخر تحديث: 23 ديسمبر 2026 · تاريخ السريان: 23 ديسمبر 2026</div>
+  <div class="sub">آخر تحديث: 26 ديسمبر 2026 · تاريخ السريان: 26 ديسمبر 2026</div>
 </header>
 
 <p>توضّح هذه السياسة كيف يجمع تطبيق <strong>Share location</strong> (اسم الحزمة <code>com.gamal.mylocation</code>) بياناتك ويستخدمها ويحميها. التطبيق يقدّمه المطوّر <strong>جمال سماحة</strong> («نحن»). باستخدامك التطبيق فإنك توافق على ما ورد في هذه السياسة.</p>
@@ -64,15 +64,17 @@
 <h2>2. لماذا نستخدم بياناتك</h2>
 <ul>
   <li><strong>لتشغيل وظيفة التطبيق الأساسية:</strong> عرض موقعك لمن وافقت على مشاركته معه، وعرض مواقعهم لك على الخريطة.</li>
-  <li><strong>لحساب المسافات والوصول:</strong> حساب المسافة بينك وبين صديقك، وإرسال تنبيه عند وصوله إلى مكان حدّدته أو مغادرته.</li>
+  <li><strong>لحساب المسافات والوصول:</strong> حساب المسافة بينك وبين صديقك، وإرسال تنبيه عند وصوله إلى مكان حدّدته.</li>
   <li><strong>لأمان الحساب:</strong> التحقق من هويتك عند تسجيل الدخول ومنع الاستخدام المسيء.</li>
 </ul>
 <p>لا نستخدم بياناتك للإعلانات، ولا لبناء ملفات تعريفية تسويقية، ولا نبيعها أو نؤجّرها لأي جهة.</p>
 
 <h2>3. مع من تُشارك بياناتك</h2>
 <ul>
-  <li><strong>مع أصدقائك الذين تقبلهم أنت:</strong> يرى الصديق موقعك وبياناتك الظاهرة وفق إعدادات الخصوصية التي تختارها، ويمكنك تغييرها أو إيقافها أو إزالته في أي وقت. لا يرى أحد غيرهم موقعك.</li>
-  <li><strong>مع مزوّد الاستضافة:</strong> تُخزَّن البيانات في قاعدة بيانات Google Firebase Realtime Database (خدمة من Google) بصفتها معالجًا تقنيًا نيابةً عنا، وفق شروط Google.</li>
+  <li><strong>مع أصدقائك الذين تقبلهم أنت:</strong> تعمل مشاركة الموقع مع كل أصدقائك المقبولين ما دام مفتاح «مشاركة موقعي» مفتوحًا، وتستمر حتى تغلقه. عند إغلاقه يختفي موقعك عندهم جميعًا. يمكنك جعل الموقع تقريبيًا (بفارق يصل إلى 500 متر)، وإخفاء آخر ظهور، واختيار ما يظهر من بيانات ملفك، وإزالة أي صديق في أي وقت. لا يرى أحد غيرهم موقعك.</li>
+  <li><strong>مع مزوّد الاستضافة:</strong> تُخزَّن البيانات على خوادم Cloudflare (خدمتا Workers وD1)، ويتم تسجيل الدخول عبر Google Firebase Authentication. تعمل الشركتان معالجًا تقنيًا نيابةً عنا وفق شروطهما.</li>
+  <li><strong>نسخة قديمة:</strong> كانت الإصدارات حتى 40 تخزّن البيانات في Google Firebase Realtime Database. ينقل الإصدار 41 بيانات حسابك إلى الخوادم الجديدة عند أول تشغيل ويمسح آخر موقع لك من القاعدة القديمة. تبقى هناك نسخة قديمة من ملفك وقائمة أصدقائك حتى تحذف حسابك.</li>
+  <li><strong>لعرض الخريطة وأسماء الأماكن:</strong> تُطلب صور الخريطة من خدمة Esri، وتُرسَل إحداثيات الصديق الذي تفتح صفحته إلى خدمة OpenStreetMap Nominatim أو BigDataCloud لمعرفة اسم المكان، دون إرسال أسماء أو حسابات.</li>
   <li><strong>عند طلب الاتجاهات:</strong> عندما تطلب الاتجاهات إلى صديق، يُرسَل موقعك وموقع ذلك الصديق إلى خدمة توجيه عامة (Valhalla على openstreetmap.de أو OSRM على project-osrm.org) لحساب المسار والوقت المتوقع فقط، دون إرسال اسمك أو حسابك.</li>
   <li><strong>لأسباب قانونية:</strong> إذا أُلزمنا قانونًا بالكشف عن بيانات، أو لحماية حقوقنا أو سلامة المستخدمين.</li>
 </ul>
@@ -81,7 +83,7 @@
 <h2>4. أين تُخزَّن البيانات وكيف تُحمى</h2>
 <ul>
   <li>تُنقل كل البيانات عبر اتصال مشفّر (HTTPS)، والتطبيق يمنع الاتصالات غير المشفّرة.</li>
-  <li>قواعد الوصول في قاعدة البيانات تمنع قراءة بيانات أي مستخدم آخر إلا من خلال علاقة صداقة مقبولة من الطرفين.</li>
+  <li>يتحقق الخادم من هوية صاحب كل طلب، ولا يعطي موقع أي مستخدم إلا لصديق مقبول من الطرفين. من يعرف كودك أو رقم هاتفك المحفوظ في حسابك يستطيع أن يرى اسمك وصورتك (إن كانا ظاهرين) ليرسل إليك طلب صداقة.</li>
   <li>لا نحتفظ بسجل تاريخي لتحركاتك: نخزّن <strong>آخر موقع فقط</strong> لكل مستخدم، ويُستبدل مع كل تحديث.</li>
 </ul>
 
@@ -89,8 +91,9 @@
 <ul>
   <li><strong>الموقع:</strong> يُستبدل بآخر موقع عند كل تحديث، ولا يُحتفظ بسجل للحركة.</li>
   <li><strong>بيانات الملف الشخصي:</strong> تبقى حتى تعدّلها أو تحذف حسابك.</li>
-  <li><strong>عند إزالة صديق:</strong> تُحذف نسخ الموقع المتبادلة بينكما.</li>
-  <li><strong>عند حذف الحساب:</strong> تُحذف بيانات حسابك وموقعك وملفك من قاعدة البيانات، ويُلغى كودك. قد تبقى نسخة احتياطية مؤقتة في أنظمة Google لمدة قصيرة حتى تُستبدل تلقائيًا.</li>
+  <li><strong>عند إزالة صديق:</strong> لا يعود أي منكما يرى موقع الآخر فورًا.</li>
+  <li><strong>عند تسجيل الخروج أو اختيار «حذف موقعي الآن»:</strong> يُحذف آخر موقع لك.</li>
+  <li><strong>عند حذف الحساب:</strong> تُحذف بيانات حسابك وموقعك وملفك من قاعدة البيانات، ويُلغى كودك. قد تبقى نسخة احتياطية مؤقتة في أنظمة Cloudflare أو Google لمدة قصيرة حتى تُستبدل تلقائيًا.</li>
 </ul>
 
 <h2 id="delete">6. حذف حسابك وبياناتك</h2>
@@ -107,7 +110,7 @@
 <ul>
   <li>الاطلاع على بياناتك وتصحيحها من داخل التطبيق (الحساب ← تعديل).</li>
   <li>حذف بياناتك أو حسابك بالكامل (البند 6).</li>
-  <li>سحب موافقتك على مشاركة الموقع في أي وقت: أوقف خدمة الموقع من إعدادات الجهاز، أو سجّل الخروج من التطبيق، أو احظر/أزل الأصدقاء.</li>
+  <li>سحب موافقتك على مشاركة الموقع في أي وقت: أغلق «مشاركة موقعي» من الحساب ← الخصوصية، أو أوقف خدمة الموقع من إعدادات الجهاز، أو سجّل الخروج من التطبيق، أو احظر/أزل الأصدقاء.</li>
   <li>الاعتراض على معالجة بياناتك أو طلب تقييدها — راسلنا وسنرد خلال 30 يومًا.</li>
 </ul>
 
@@ -119,7 +122,7 @@
 
 <div class="en">
 <h1>Privacy Policy — Share location</h1>
-<div class="sub">Last updated: 23 December 2026 · Effective: 23 December 2026</div>
+<div class="sub">Last updated: 26 December 2026 · Effective: 26 December 2026</div>
 
 <p>This policy explains how the <strong>Share location</strong> app (package <code>com.gamal.mylocation</code>), provided by developer <strong>Gamal Samaha</strong> ("we"), collects, uses and protects your data. By using the app you agree to this policy.</p>
 
@@ -135,19 +138,19 @@
 <p>To run the app's core function (showing your location to the friends you approved, and theirs to you), to compute distances and send arrival alerts you configured, and to keep accounts secure. We never use your data for advertising, never build marketing profiles, and never sell or rent it.</p>
 
 <h2>3. Who we share it with</h2>
-<p>Only with the friends you accept, according to the privacy settings you choose; with Google Firebase Realtime Database as our technical hosting processor; and where legally required. When you ask for directions to a friend, your location and that friend's location are sent to a public routing service (Valhalla at openstreetmap.de, or OSRM at project-osrm.org) only to calculate the route and the estimated time. Your name and account are not sent. No ad networks, no data brokers.</p>
+<p>With the friends you accept: location sharing covers all of them for as long as the "share my location" switch is on, and it continues until you switch it off, which hides you from all of them. You can make the position approximate (up to 500 m off), hide your last-seen time, and choose which profile details show. Data is hosted for us by Cloudflare (Workers and D1), and sign-in is handled by Google Firebase Authentication. Versions up to 40 stored data in Google Firebase Realtime Database: version 41 copies your account to the new servers the first time it opens and erases your last position from the old database, where an old copy of your profile and friends list stays until you delete your account. Map images come from Esri, and the coordinates of a friend whose page you open are sent to OpenStreetMap Nominatim or BigDataCloud to find the place name, without names or accounts. We also disclose data where legally required. When you ask for directions to a friend, your location and that friend's location are sent to a public routing service (Valhalla at openstreetmap.de, or OSRM at project-osrm.org) only to calculate the route and the estimated time. Your name and account are not sent. No ad networks, no data brokers.</p>
 
 <h2>4. Storage and security</h2>
-<p>All data travels over HTTPS and the app blocks unencrypted connections. Database access rules prevent reading another user's data except through a friendship accepted by both sides. We keep only your latest location, not a movement history.</p>
+<p>All data travels over HTTPS and the app blocks unencrypted connections. Our server checks who makes each request and gives a position only to a friend accepted by both sides. Anyone who knows your code, or the phone number saved in your account, can see your name and photo (if you show them) in order to send you a request. We keep only your latest location, not a movement history.</p>
 
 <h2 id="delete-en">5. Retention and deletion</h2>
-<p>Location is overwritten on each update; profile data stays until you change it or delete your account; removing a friend deletes the exchanged location copies. To delete your account: in the app, open <strong>Account → Delete account</strong>; or email <a href="mailto:gamalsamaha8@gmail.com?subject=Delete%20my%20Share%20location%20account">gamalsamaha8@gmail.com</a> with the subject "Delete my Share location account" and the phone number or Google account you used, and we will delete it within 30 days and confirm by email.</p>
+<p>Location is overwritten on each update; profile data stays until you change it or delete your account; removing a friend immediately stops each of you from seeing the other; signing out, or "delete my location now", deletes your last position. To delete your account: in the app, open <strong>Account → Delete account</strong>; or email <a href="mailto:gamalsamaha8@gmail.com?subject=Delete%20my%20Share%20location%20account">gamalsamaha8@gmail.com</a> with the subject "Delete my Share location account" and the phone number or Google account you used, and we will delete it within 30 days and confirm by email.</p>
 
 <h2>6. Children</h2>
 <p>The app is not directed to children under 13 and we do not knowingly collect their data. If you believe a child under 13 created an account, contact us and we will delete it.</p>
 
 <h2>7. Your rights</h2>
-<p>You can view and correct your data in the app, delete your data or account, withdraw consent to location sharing at any time (device settings, sign out, or remove friends), and object to or restrict processing by contacting us. We reply within 30 days.</p>
+<p>You can view and correct your data in the app, delete your data or account, withdraw consent to location sharing at any time (the sharing switch, device settings, sign out, or remove friends), and object to or restrict processing by contacting us. We reply within 30 days.</p>
 
 <h2>8. Changes and contact</h2>
 <p>We publish any change on this page and update the date above; material changes are announced in the app before they take effect. Developer: Gamal Samaha — <a href="mailto:gamalsamaha8@gmail.com">gamalsamaha8@gmail.com</a>.</p>
