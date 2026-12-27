@@ -1,0 +1,1 @@
+window.__quireVersion={"version":"1.9.0","url":"https://gamalsamaha.github.io/quire/quire-exe-1.9.0/Quire-1.9.0-win-x64.exe","size":6731264,"sha256":"a326ec55039a6dd6abb073ad19645d5fdc00fa639281eea6e6e11fc29826a4b3"};
