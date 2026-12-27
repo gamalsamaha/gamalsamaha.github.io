@@ -126,6 +126,20 @@ header .byline{margin:7px 0 0;font-size:14.5px;letter-spacing:.01em}
 .share:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .header-actions{display:flex;gap:10px;flex:0 0 auto;align-items:flex-start}
 .share[hidden]{display:none}
+.refresh{align-self:stretch;padding:9px 11px}
+.refresh.is-turning svg{animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.card-share{
+  flex:0 0 auto;align-self:flex-start;margin-left:auto;width:42px;height:42px;padding:0;border-radius:12px;
+  display:inline-flex;align-items:center;justify-content:center;background:var(--track);border:0;color:var(--ink);
+  cursor:pointer;transition:color .18s,transform .18s;
+}
+.card-share:hover{color:var(--accent)}
+.card-share:active{transform:translateY(1px)}
+.card-share:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.card-share svg{width:18px;height:18px}
+.card .titles h2 .size{white-space:nowrap}
+@media (max-width:430px){.card .titles h2 .size{display:block;margin:3px 0 0}}
 .theme{align-self:stretch;padding:9px 11px}
 .theme .sun,:root[data-theme="dark"] .theme .moon{display:none}
 :root[data-theme="dark"] .theme .sun{display:block}
@@ -324,6 +338,9 @@ body.focus .panel{margin-top:18px}
           <svg class="moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           <svg class="sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
+        <button class="share refresh" id="refresh" type="button" aria-label="Refresh">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.6 12a7.6 7.6 0 1 1-2.3-5.45M19.8 3.6v4.2h-4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <button class="share" id="install" type="button" aria-label="Add One to your home screen" hidden>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v10.5m0 0 4.2-4.2M12 14 7.8 9.8M4.8 18.6h14.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="share-text">Install</span>
@@ -358,6 +375,7 @@ body.focus .panel{margin-top:18px}
           <div class="titles">
             <h2>Mark <span class="ver">150</span> <span class="size">(32.1 MB)</span></h2>
           </div>
+          <button class="card-share" type="button" data-share="mark" aria-label="Share Mark"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="desc">A chat for two people, with games you play right inside the conversation.</p>
         <div class="shots" aria-label="Mark previews">
@@ -383,6 +401,7 @@ body.focus .panel{margin-top:18px}
           <div class="titles">
             <h2>Click <span class="ver">0.44</span> <span class="size">(66.4 MB)</span></h2>
           </div>
+          <button class="card-share" type="button" data-share="click" aria-label="Share Click"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="desc">Download videos and songs from any site, turn video into audio, and keep your own library for video, music and photos.</p>
         <div class="shots" aria-label="Click previews">
@@ -407,6 +426,7 @@ body.focus .panel{margin-top:18px}
           <div class="titles">
             <h2>TV Remote <span class="ver">1.7</span> <span class="size">(161 KB)</span></h2>
           </div>
+          <button class="card-share" type="button" data-share="tv" aria-label="Share TV Remote"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="desc">Remote for your Android TV: pair with the code on the screen, then navigate and play from your phone.</p>
         <div class="platform">
@@ -427,6 +447,7 @@ body.focus .panel{margin-top:18px}
           <div class="titles">
             <h2>Precall <span class="ver">47</span> <span class="size">(1.8 MB)</span></h2>
           </div>
+          <button class="card-share" type="button" data-share="precall" aria-label="Share Precall"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="desc">See why someone is calling before you answer.</p>
         <div class="platform">
@@ -448,6 +469,7 @@ body.focus .panel{margin-top:18px}
           <div class="titles">
             <h2>Share location <span class="ver">44</span> <span class="size">(747 KB)</span></h2>
           </div>
+          <button class="card-share" type="button" data-share="mylocation" aria-label="Share Share location"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="desc">Share your live location with the friends you choose.</p>
         <div class="platform">
@@ -469,6 +491,7 @@ body.focus .panel{margin-top:18px}
           <div class="titles">
             <h2>Check WiFi <span class="ver">1.8</span> <span class="size">(1846 KB)</span></h2>
           </div>
+          <button class="card-share" type="button" data-share="checkwifi" aria-label="Share Check WiFi"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="desc">Finds what is wrong with your home Wi-Fi and helps you fix it. Includes a speed test, a floor plan of your Wi-Fi signal, an outage monitor that finds the cause by itself, and a PDF report. It can also stop the repeated Wi-Fi sign-in notice. In Arabic and English.</p>
         <div class="shots" aria-label="Check WiFi previews">
@@ -501,6 +524,7 @@ body.focus .panel{margin-top:18px}
           <div class="titles">
             <h2>Quire <span class="ver">1.8.3</span> <span class="size">(6.4 MB)</span></h2>
           </div>
+          <button class="card-share" type="button" data-share="quire" aria-label="Share Quire"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <p class="desc">PDF app for Windows: tabs, merge, print.</p>
         <div class="shots" aria-label="Quire screenshots">
@@ -579,7 +603,7 @@ body.focus .panel{margin-top:18px}
       clearTimeout(t);
       t = setTimeout(function () { toast.classList.remove('is-visible'); }, 2200);
     }
-    function copyLink() {
+    function copyLink(URL_) {
       var done = function () { showToast('Link copied'); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(URL_).then(done, function () { legacy(); });
@@ -593,13 +617,40 @@ body.focus .panel{margin-top:18px}
         document.body.removeChild(ta);
       }
     }
-    if (!btn) return;
-    btn.addEventListener('click', function () {
+    function share(title, text, url) {
       if (navigator.share) {
-        navigator.share({ title: TITLE, text: TEXT, url: URL_ }).catch(function () {});
+        navigator.share({ title: title, text: text, url: url }).catch(function () {});
         return;
       }
-      copyLink();
+      copyLink(url);
+    }
+    if (btn) btn.addEventListener('click', function () { share(TITLE, TEXT, URL_); });
+
+    // One app: the link shows its own picture, and opens the page with that app alone, at whatever version it has then.
+    document.querySelectorAll('[data-share]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.dataset.share, card = document.getElementById(id);
+        var name = card.querySelector('h2').firstChild.textContent.trim(), about = card.querySelector('.desc');
+        share(name, name + (about ? ': ' + about.textContent.trim().split('. ')[0].replace(/\.$/, '') : ''), URL_ + '/get/' + id + '/');
+      });
+    });
+
+    var again = document.getElementById('refresh'), DONE = 'one:refreshed';
+    try {
+      if (sessionStorage.getItem(DONE)) { sessionStorage.removeItem(DONE); showToast('Everything is up to date'); }
+    } catch (e) {}
+    again.addEventListener('click', function () {
+      if (again.classList.contains('is-turning')) return;
+      again.classList.add('is-turning');
+      // Without the internet the page stays as it is.
+      fetch('/?again=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        try { sessionStorage.setItem(DONE, '1'); } catch (e) {}
+        location.reload();
+      }).catch(function () {
+        again.classList.remove('is-turning');
+        showToast('No internet');
+      });
     });
   })();
 </script>
