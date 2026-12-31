@@ -186,6 +186,7 @@ header .byline{margin:7px 0 0;font-size:14.5px;letter-spacing:.01em}
 .card--precall{--chip-bg:#e3f6ef;--chip-ink:#0f766e;--btn:linear-gradient(135deg,#5fb4fd,#0d51c1);--btn-shadow:rgba(13,81,193,.85)}
 .card--loc{--chip-bg:#e9e6fb;--chip-ink:#4c3bb8;--btn:linear-gradient(135deg,#5fb4fd,#0d51c1);--btn-shadow:rgba(13,81,193,.85)}
 .card--wifi{--chip-bg:#dff1f2;--chip-ink:#0b6b78;--btn:linear-gradient(135deg,#5fb4fd,#0d51c1);--btn-shadow:rgba(13,81,193,.85)}
+.card--mykid{--chip-bg:#fbeadd;--chip-ink:#9a3412;--btn:linear-gradient(135deg,#5fb4fd,#0d51c1);--btn-shadow:rgba(13,81,193,.85)}
 :root[data-theme="dark"] .card--mark{--chip-bg:#16233d;--chip-ink:#93b4ff}
 :root[data-theme="dark"] .card--click{--chip-bg:#0f2a1c;--chip-ink:#6ee7a0}
 :root[data-theme="dark"] .card--quire{--chip-bg:#3b2311;--chip-ink:#fdba74}
@@ -193,6 +194,7 @@ header .byline{margin:7px 0 0;font-size:14.5px;letter-spacing:.01em}
 :root[data-theme="dark"] .card--precall{--chip-bg:#0f2a26;--chip-ink:#6ee7cf}
 :root[data-theme="dark"] .card--loc{--chip-bg:#1e1747;--chip-ink:#b9a8ff}
 :root[data-theme="dark"] .card--wifi{--chip-bg:#0f2a2e;--chip-ink:#7fd6df}
+:root[data-theme="dark"] .card--mykid{--chip-bg:#35190c;--chip-ink:#fdba74}
 
 .card-head{display:flex;align-items:center;gap:14px}
 .icon{width:62px;height:62px;border-radius:17px;flex:0 0 auto;box-shadow:0 8px 18px -10px rgba(15,23,42,.55)}
@@ -537,6 +539,28 @@ body.focus .panel{margin-top:18px}
         <svg class="ico-open" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></a>
       </article>
 
+      <article class="card card--mykid" id="mykid">
+        <div class="card-head">
+          <div class="icon icon-img">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEM0lEQVR4nO3d3YtUdRzH8e/sg267bpppupY9hwlJEEGRd1Yk0Z0F0UX/QP9A/0APRP9DYV0GUeFdF4VgQWCQBHmxsZVaO1Q+sjO6O263Whcd9Jxd8PN6XQ6/+c2XYd6cOfPYW75wZrUg1Nh6DwDrSQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQbWK9B0g0Gi7VhZPH6+L8jzX445e68ne/VgaXavXqqMYmN9TEzObaeOfOmp67vzY9sLdmH95XYxum1nvsW1LP36SuncHir7X49Wd19odjtbqy3Ph6Y5Mb647H99fOA4dq49YdHU6YRwBrYHR5UKePHK4/v/uyavXG7+6Z3Y/UnjfeaXEyPAXq2ODMQs1/9F5dOdu/6b12HXythYm4lgA6dGnhp5r/4K0aXR7c9F6b9z5Zsw/ta2EqruVVoI4M+6dq/sO3W3nw98bG6+4XX29hKv5NAB24urJcP3/8fo2GS63st+3pF2pq+65W9uJ6AujA4lef1rB/qpW9xm+bqbnnXmllL/7LOUDLRsOl6h/9ovH6Tfc9WtufOVgz9+6pydu3VlXVytLFGvZ/q3Mnvq2pHbtrYnq2q3HjCaBl50580/h5/9zzr9bcgUNVvd51l0/ObqnJ2S1OeteAAFp2/uT3jdZteeypmnv25Y6n4f84B2jZ4PeFRuvu2v9St4PQiABatnz+r0brpu95sONJaEIALbs6Wmm0rjc23vEkNCGAlo1PTTdaN+yf7ngSmhBAy6a2zTVad/bEsY4noQmfBm3J8TfX9hWdJ979ZE1v71blCEA0ARBNAEQTANEEQDQBEE0ARPM+ANEcAYgmAKIJgGgCIJoAiCYAogmAaAIgmp9F6djpI4dr8ejnN3x9X3zpliMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANF6yxfOrK73ELBeHAGIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCi/QMsbJ7ORamlCwAAAABJRU5ErkJggg==" alt="My Kid" width="62" height="62">
+          </div>
+          <div class="titles">
+            <h2>My Kid <span class="ver">1</span> <span class="size">(1753 KB)</span></h2>
+          </div>
+          <button class="card-share" type="button" data-share="mykid" aria-label="Share My Kid"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15.5V4m0 0 3.8 3.8M12 4 8.2 7.8M5.5 13.5v5.2a1.8 1.8 0 0 0 1.8 1.8h9.4a1.8 1.8 0 0 0 1.8-1.8v-5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <p class="desc">Learn the Arabic alphabet with 28 letters, pictures and sounds.</p>
+        <div class="platform">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Android
+        </div>
+        <a class="dl" href="https://gamalsamaha.github.io/mykid/MyKid-v1.apk" data-download="mykid" data-version="1" data-size="1795315" data-package="com.gamal.mykid" data-app="My Kid"><span class="dl-label">Download</span>
+          <svg class="ico-down" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="ico-check" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="ico-open" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 14.5V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V6.5A1.5 1.5 0 0 1 5 5h4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </a>
+      </article>
+
     </div>
   </section>
 
@@ -683,7 +707,7 @@ body.focus .panel{margin-top:18px}
 </script>
 <script>
   (function () {
-    var TAB = { mark: 'mobile', click: 'mobile', tv: 'mobile', precall: 'mobile', mylocation: 'mobile', checkwifi: 'mobile', quireandroid: 'mobile', quire: 'desktop' };
+    var TAB = { mark: 'mobile', click: 'mobile', tv: 'mobile', precall: 'mobile', mylocation: 'mobile', checkwifi: 'mobile', mykid: 'mobile', quireandroid: 'mobile', quire: 'desktop' };
     function openHash() {
       var key = (location.hash || '').replace('#', '').toLowerCase();
       if (!TAB[key]) return false;
